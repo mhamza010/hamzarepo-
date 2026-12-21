@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# The site's page is hamza.html; serve it at the home page too.
+[[redirects]]
+  from = "/"
+  to = "/hamza.html"
+  status = 200
