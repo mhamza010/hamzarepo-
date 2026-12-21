@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# The page used to live at /hamza.html; send old links to the home page.
+[[redirects]]
+  from = "/hamza.html"
+  to = "/"
+  status = 301
