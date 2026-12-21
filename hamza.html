@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL AMIR — HydroPrime X1 | Smart Insulated Water Bottle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #06080d;
+      --bg-secondary: #0c1018;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(0, 229, 255, 0.45);
+      --text-primary: #f5f7fa;
+      --text-secondary: #98a2b3;
+      --accent: #00e5ff;
+      --accent-secondary: #7b61ff;
+      --gold: #e5b869;
+      --gradient-accent: linear-gradient(135deg, #00e5ff 0%, #7b61ff 100%);
+      --gradient-gold: linear-gradient(135deg, #f3d28e 0%, #c8943e 100%);
+      --shadow-glow: 0 0 40px rgba(0, 229, 255, 0.18);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.25;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: #00e5ff;
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      background: #7b61ff;
+      bottom: 15%;
+      right: -120px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: #e5b869;
+      bottom: -100px;
+      left: 30%;
+      opacity: 0.12;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.12); }
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(6, 8, 13, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gradient-gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: #06080d;
+      box-shadow: 0 0 20px rgba(229, 184, 105, 0.35);
+      transition: var(--transition);
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(10deg) scale(1.08);
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #fff, #e5b869);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-accent);
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cart-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .cart-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .cart-count {
+      background: var(--gradient-accent);
+      color: #06080d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 60px 28px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Hero Product Showcase */
+    .product-hero {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Interactive Gallery */
+    .gallery-wrapper {
+      position: sticky;
+      top: 100px;
+    }
+
+    .main-image-card {
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, rgba(0, 229, 255, 0.14), rgba(12, 16, 24, 0.95) 70%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .main-image-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.8s ease;
+    }
+
+    .main-image-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .main-image-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .badge-float {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      background: rgba(6, 8, 13, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 184, 105, 0.4);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Futuristic CSS Bottle Render (Guaranteed to load offline!) */
+    .bottle-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: hoverBottle 5s ease-in-out infinite;
+    }
+
+    .main-image-card:hover .bottle-stage {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    @keyframes hoverBottle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .bottle-cap {
+      width: 72px;
+      height: 36px;
+      background: linear-gradient(90deg, #1b2230, #3e4a61, #1b2230);
+      border-radius: 10px 10px 4px 4px;
+      position: relative;
+      box-shadow: inset 0 4px 6px rgba(255,255,255,0.2);
+    }
+
+    .bottle-cap::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      width: 40px;
+      height: 10px;
+      border: 3px solid #3e4a61;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .bottle-neck {
+      width: 66px;
+      height: 18px;
+      background: linear-gradient(90deg, #0b0e14, #283244, #0b0e14);
+      border-top: 2px solid var(--accent);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+    }
+
+    .bottle-body {
+      width: 152px;
+      height: 310px;
+      border-radius: 26px 26px 20px 20px;
+      background: linear-gradient(105deg, #0d121d 0%, #243047 30%, #0d121d 65%, #161f30 100%);
+      position: relative;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.8), inset 0 0 22px rgba(0, 229, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+      transition: background 0.5s ease;
+    }
+
+    .bottle-body.color-cyan {
+      background: linear-gradient(105deg, #041d26 0%, #0d5466 32%, #06212b 68%, #0c4454 100%);
+    }
+
+    .bottle-body.color-gold {
+      background: linear-gradient(105deg, #211a0b 0%, #6b5323 32%, #1e1708 68%, #4d3b17 100%);
+    }
+
+    .bottle-body.color-arctic {
+      background: linear-gradient(105deg, #8b9bb4 0%, #e6edf7 35%, #9aaac2 70%, #d5e0ef 100%);
+    }
+
+    .led-display {
+      width: 58px;
+      height: 28px;
+      border-radius: 8px;
+      background: #04060a;
+      border: 1px solid rgba(0, 229, 255, 0.5);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.45);
+    }
+
+    .bottle-brand {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 10px rgba(229, 184, 105, 0.4);
+    }
+
+    .bottle-body.color-arctic .bottle-brand {
+      color: #0b111c;
+    }
+
+    .bottle-ring {
+      width: 100%;
+      height: 6px;
+      background: var(--gradient-gold);
+      opacity: 0.85;
+    }
+
+    .bottle-shadow {
+      width: 140px;
+      height: 16px;
+      background: radial-gradient(ellipse at center, rgba(0, 229, 255, 0.35), transparent 70%);
+      margin-top: 18px;
+      border-radius: 50%;
+      filter: blur(4px);
+    }
+
+    /* Thumbnails */
+    .thumbnails {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .thumb {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .thumb:hover, .thumb.active {
+      border-color: var(--accent);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--text-primary);
+      transform: translateY(-3px);
+    }
+
+    /* Product Details Panel */
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .product-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .product-subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 520px;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(10px);
+    }
+
+    .price-current {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-old {
+      font-size: 18px;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+    }
+
+    .discount-pill {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Selectors */
+    .option-group label {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 14px;
+    }
+
+    .swatch {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      padding: 3px;
+      transition: var(--transition);
+    }
+
+    .swatch-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .swatch.active, .swatch:hover {
+      border-color: var(--accent);
+      transform: scale(1.12);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+    }
+
+    .size-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .size-btn:hover, .size-btn.active {
+      border-color: var(--accent);
+      background: rgba(0, 229, 255, 0.12);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 229, 255, 0.18);
+    }
+
+    /* Action Buttons */
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 18px 28px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--gradient-accent);
+      color: #06080d;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-secondary {
+      padding: 18px 26px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* Quick Spec Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      transition: var(--transition);
+    }
+
+    .spec-card:hover {
+      border-color: rgba(0, 229, 255, 0.35);
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+
+    .spec-card h4 {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .spec-card p {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Other Products Section */
+    .other-products {
+      margin-top: 110px;
+      padding-top: 70px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .section-tag {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(12,16,24,0.85) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.6), transparent 50%, rgba(123,97,255,0.6));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 229, 255, 0.14);
+    }
+
+    .product-card:hover::after {
+      opacity: 1;
+    }
+
+    .card-visual {
+      height: 190px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at center, rgba(123, 97, 255, 0.2), rgba(6, 8, 13, 0.9));
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      font-size: 56px;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .card-visual {
+      transform: scale(1.04);
+      background: radial-gradient(circle at center, rgba(0, 229, 255, 0.26), rgba(6, 8, 13, 0.9));
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 6px 0 8px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .card-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .card-btn:hover {
+      background: var(--gradient-accent);
+      color: #06080d;
+      border-color: transparent;
+      transform: scale(1.05);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: rgba(12, 16, 24, 0.95);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 30px rgba(0, 229, 255, 0.25);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 200;
+      font-weight: 500;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 90px;
+      border-top: 1px solid var(--border);
+      padding: 36px 28px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .product-hero {
+        grid-template-columns: 1fr;
+      }
+      .gallery-wrapper {
+        position: static;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-title {
+        font-size: 34px;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo">AA</div>
+        <div class="brand-name">AL AMIR</div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#featured">Flagship</a></li>
+          <li><a href="#specs">Specs</a></li>
+          <li><a href="#collection">Other Products</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartToggle">
+          Bag <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="featured">
+    <div class="breadcrumb">
+      Home / Smart Hydration / <span>AL AMIR HydroPrime X1</span>
+    </div>
+
+    <!-- Hero Product Detail Section -->
+    <section class="product-hero">
+      <div class="gallery-wrapper">
+        <div class="main-image-card">
+          <div class="badge-float">2026 Flagship Edition</div>
+          <div class="bottle-stage">
+            <div class="bottle-cap"></div>
+            <div class="bottle-neck"></div>
+            <div class="bottle-body" id="bottleBody">
+              <div class="led-display" id="ledTemp">04°C</div>
+              <div class="bottle-brand">AL AMIR</div>
+              <div class="bottle-ring"></div>
+            </div>
+            <div class="bottle-shadow"></div>
+          </div>
+        </div>
+
+        <div class="thumbnails">
+          <div class="thumb active" onclick="setTemp('04°C', this)">❄️ Ice Cold<br>4°C View</div>
+          <div class="thumb" onclick="setTemp('68°C', this)">🔥 Hot Brew<br>68°C View</div>
+          <div class="thumb" onclick="setTemp('UV-C', this)">✨ Self-Clean<br>UV-C Mode</div>
+          <div class="thumb" onclick="setTemp('100%', this)">🔋 Battery<br>Full Charge</div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="rating-row">
+          <span class="stars">★★★★★</span>
+          <span>4.9 / 5.0 (2,480 Verified Reviews)</span>
+        </div>
+
+        <h1 class="product-title">AL AMIR HydroPrime X1</h1>
+        <p class="product-subtitle">
+          Engineered with aerospace-grade titanium insulation, a touch-activated OLED temperature cap, and built-in UV-C self-sterilization. Keeps drinks ice-cold for 48 hours or piping hot for 24 hours.
+        </p>
+
+        <div class="price-box">
+          <div class="price-current" id="productPrice">$89.00</div>
+          <div class="price-old">$129.00</div>
+          <div class="discount-pill">SAVE 31%</div>
+        </div>
+
+        <!-- Color Selector -->
+        <div class="option-group">
+          <label>Finish: <span id="colorLabel" style="color: #fff;">Obsidian Stealth</span></label>
+          <div class="color-swatches">
+            <div class="swatch active" onclick="changeColor('obsidian', 'Obsidian Stealth', this)">
+              <span class="swatch-inner" style="background: linear-gradient(135deg, #1b2230, #06080d);"></span>
+            </div>
+            <div class="swatch" onclick="changeColor('cyan', 'Cyber Aqua', this)">
+              <span class="swatch-inner" style="background: linear-gradient(135deg, #00e5ff, #06313d);"></span>
+            </div>
+            <div class="swatch" onclick="changeColor('gold', 'Royal Mirage Gold', this)">
+              <span class="swatch-inner" style="background: linear-gradient(135deg, #f3d28e, #78581d);"></span>
+            </div>
+            <div class="swatch" onclick="changeColor('arctic', 'Arctic Chrome', this)">
+              <span class="swatch-inner" style="background: linear-gradient(135deg, #f5f7fa, #8e9fb8);"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="option-group">
+          <label>Capacity</label>
+          <div class="size-options">
+            <button class="size-btn" onclick="changeSize(79, this)">500 ml (Compact)</button>
+            <button class="size-btn active" onclick="changeSize(89, this)">750 ml (Standard)</button>
+            <button class="size-btn" onclick="changeSize(109, this)">1000 ml (Expedition)</button>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="cta-row">
+          <button class="btn-primary" onclick="addToCart('AL AMIR HydroPrime X1')">Add to Bag</button>
+          <button class="btn-secondary" onclick="showToast('Added to your AL AMIR Wishlist ✨')">♡ Wishlist</button>
+        </div>
+
+        <!-- Specs Grid -->
+        <div class="spec-grid" id="specs">
+          <div class="spec-card">
+            <h4>Thermal Retention</h4>
+            <p>48 Hours Cold / 24 Hours Hot</p>
+          </div>
+          <div class="spec-card">
+            <h4>Material</h4>
+            <p>Grade-5 Titanium + 316 Steel</p>
+          </div>
+          <div class="spec-card">
+            <h4>Smart Cap</h4>
+            <p>Waterproof OLED Temp + UV-C</p>
+          </div>
+          <div class="spec-card">
+            <h4>Warranty</h4>
+            <p>Lifetime AL AMIR Guarantee</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Futuristic Other Products Section -->
+    <section class="other-products" id="collection">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">AL AMIR Ecosystem</span>
+          <h2 class="section-title">Explore Our Other Futuristic Products</h2>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div>
+            <div class="card-visual">☕</div>
+            <span class="card-tag">Smart Beverage</span>
+            <h3 class="card-title">AL AMIR ThermoMug Pro</h3>
+            <p class="card-desc">Precision-heated ceramic mug controlled via magnetic coaster. Locks your coffee at the exact degree you prefer.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">$119.00</span>
+            <button class="card-btn" onclick="addToCart('AL AMIR ThermoMug Pro')">Add to Bag</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div>
+            <div class="card-visual">🎒</div>
+            <span class="card-tag">Tactical Gear</span>
+            <h3 class="card-title">AL AMIR AeroPack 24L</h3>
+            <p class="card-desc">Waterproof hardshell smart backpack with built-in solar power bank, anti-theft biometric lock, and side bottle dock.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">$189.00</span>
+            <button class="card-btn" onclick="addToCart('AL AMIR AeroPack 24L')">Add to Bag</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div>
+            <div class="card-visual">⌚</div>
+            <span class="card-tag">Wearable Tech</span>
+            <h3 class="card-title">AL AMIR Pulse Sync Band</h3>
+            <p class="card-desc">Pairs directly with your HydroPrime X1 to track hydration goals, sweat loss, and sends gentle haptic reminders.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">$149.00</span>
+            <button class="card-btn" onclick="addToCart('AL AMIR Pulse Sync Band')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <strong>AL AMIR</strong>. Designed for the future of luxury everyday carry. Demo Edition.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let cartItems = 0;
+
+    function changeColor(colorKey, label, el) {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('colorLabel').textContent = label;
+
+      const bottle = document.getElementById('bottleBody');
+      bottle.className = 'bottle-body';
+      if (colorKey !== 'obsidian') {
+        bottle.classList.add('color-' + colorKey);
+      }
+    }
+
+    function changeSize(price, el) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('productPrice').textContent = `$${price.toFixed(2)}`;
+    }
+
+    function setTemp(value, el) {
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('ledTemp').textContent = value;
+    }
+
+    function addToCart(productName) {
+      cartItems++;
+      document.getElementById('cartCount').textContent = cartItems;
+      showToast(`${productName} added to your bag`);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
